@@ -1,0 +1,45 @@
+{
+  "name": "StarterCell",
+  "joints": {
+    "shoulder": {"angle": [-90, 90], "physical_angle": [-105, 105], "velocity": 60, "command_velocity": 80},
+    "elbow": {"angle": [-120, 120], "physical_angle": [-135, 135], "velocity": 70, "command_velocity": 90},
+    "wrist": {"angle": [-180, 180], "physical_angle": [-195, 195], "velocity": 100, "command_velocity": 120}
+  },
+  "conveyor_max_speed": 1.2,
+  "sources": {
+    "controller": {"tau": 2.5, "timeout": 3, "hard_timeout": 8},
+    "camera": {"tau": 4, "timeout": 5},
+    "shoulder": {"tau": 4, "timeout": 5},
+    "elbow": {"tau": 4, "timeout": 5},
+    "wrist": {"tau": 4, "timeout": 5},
+    "gripper": {"tau": 4, "timeout": 5},
+    "conveyor": {"tau": 4, "timeout": 5},
+    "sensor_a": {"tau": 4, "timeout": 5},
+    "sensor_b": {"tau": 4, "timeout": 5}
+  },
+  "sensors": {"sensor_a": "A", "sensor_b": "B"},
+  "process": {
+    "phases": ["ARRIVE", "CLASSIFY", "CONVEY", "PLACE", "VERIFY"],
+    "commands": ["WAIT", "CLASSIFY", "CONVEY", "PLACE", "VERIFY"],
+    "confirmation_phase": "VERIFY"
+  },
+  "capabilities": {
+    "pick_and_place": {"requires": ["controller", "shoulder", "elbow", "wrist", "gripper", "camera"], "critical": true},
+    "station_a": {"requires": ["controller", "camera", "conveyor", "sensor_a"]},
+    "station_b": {"requires": ["controller", "camera", "conveyor", "sensor_b"]},
+    "conveyor_operation": {"requires": ["controller", "conveyor"]},
+    "placement_check": {"requires": ["controller"], "either": [["camera", "sensor_a", "sensor_b"]]}
+  },
+  "trust": {
+    "initial": 0.99,
+    "failure_chance": 0.006,
+    "repair_chance": 0.025,
+    "fall_rate": 0.85,
+    "rise_rate": 0.15,
+    "neutral_evidence": 0.9,
+    "weights": {"rule": 8, "agreement": 6, "freshness": 6},
+    "rule_decay": 4,
+    "contradiction_similarity": 0.02
+  },
+  "modes": {"normal": 0.90, "degraded": 0.65, "restricted": 0.40}
+}
