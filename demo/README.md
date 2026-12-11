@@ -1,6 +1,6 @@
-# Early RobotShield demo
+# Early Mira demo
 
-This folder is a separate, smaller first pass at the RobotShield idea. It uses only the Python standard library and imports nothing from the main `robotshield/` package. It keeps the essential path from simulated workcell state to rules, evidence, component trust, capability trust, operating mode, terminal output, and JSONL events.
+This folder is a separate, smaller first pass at the Mira idea. It uses only the Python standard library and imports nothing from the main `mira/` package. It keeps the essential path from simulated workcell state to rules, evidence, component trust, capability trust, operating mode, terminal output, and JSONL events.
 
 Run the scripted sequence from the repository root:
 

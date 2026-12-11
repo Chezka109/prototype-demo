@@ -8,7 +8,7 @@ from pathlib import Path
 
 from demo.inject import parse, queue_command
 from demo.main import EventLog, load_profile
-from demo.shield import Monitor, gaussian_similarity
+from demo.mira import Monitor, gaussian_similarity
 from demo.simulator import SimulatorAdapter, Snapshot, Workcell
 
 

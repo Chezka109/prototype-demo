@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from demo.shield import Assessment, Monitor, mode_for
+from demo.mira import Assessment, Monitor, mode_for
 from demo.simulator import SimulatorAdapter, Workcell
 
 
@@ -43,7 +43,7 @@ class EventLog:
 def dashboard(profile: dict, result: Assessment, event_log: EventLog,
               last_injection: str | None = None) -> str:
     state = result.snapshot
-    lines = ["=" * 66, " ROBOTSHIELD  /  EARLY PROTOTYPE", "=" * 66,
+    lines = ["=" * 66, " MIRA  /  EARLY PROTOTYPE", "=" * 66,
              f" Cell: {profile['name']}   t={state.time:.0f}s   Part: {state.part}   Phase: {state.phase}",
              f" Expected station: {state.expected_destination}   Controller command: {state.controller_command}",
              f" MODE: {result.mode}   System trust: {result.system_trust:.3f}",
@@ -133,7 +133,7 @@ def live(profile: dict, event_log: EventLog, queue: Path, interval: float, ticks
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Independent early RobotShield demo")
+    parser = argparse.ArgumentParser(description="Independent early Mira demo")
     parser.add_argument("mode", nargs="?", choices=["demo", "live"], default="demo")
     parser.add_argument("--profile", type=Path, default=HERE / "cell.json")
     parser.add_argument("--events", type=Path, default=HERE / "events.jsonl")

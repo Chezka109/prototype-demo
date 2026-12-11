@@ -1,1 +1,1 @@
-"""Independent early RobotShield experiment."""
+"""Independent early Mira experiment."""
